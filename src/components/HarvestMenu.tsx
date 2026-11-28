@@ -8,7 +8,7 @@ import {
   type Dish,
   type Lang,
 } from "../data/content";
-import { PlateScene } from "./PlateScene";
+import { EditorialImage } from "./ExperienceDetails";
 
 interface Props {
   lang: Lang;
@@ -133,12 +133,13 @@ export function HarvestMenu({
           >
             <button
               className="dish-image-button"
+              data-cursor
               onClick={() => onInspectDish(dish)}
               aria-label={`${UI_COPY.menu.inspect[lang]}: ${dish.name[lang]}`}
             >
-              <PlateScene dish={dish} lang={lang} />
+              <EditorialImage src={dish.image} alt={dish.name[lang]} />
               <span className="dish-number" aria-hidden="true">
-                3D / N° {DISHES.indexOf(dish) + 1 < 10 ? "0" : ""}
+                N° {DISHES.indexOf(dish) + 1 < 10 ? "0" : ""}
                 {DISHES.indexOf(dish) + 1}
               </span>
               <span className="dish-image-label" aria-hidden="true">

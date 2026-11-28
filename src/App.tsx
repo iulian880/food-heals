@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { useExperienceMotion } from "./hooks/useExperienceMotion";
-import { PlatingAtelier } from "./components/PlatingAtelier";
 import { Philosophy } from "./components/Philosophy";
 import { ImageCursor } from "./components/ExperienceDetails";
 import {
@@ -128,7 +127,6 @@ export function App() {
 
         <main id="main-content">
           <Philosophy lang={lang} />
-          <PlatingAtelier lang={lang} onInspectDish={setInspectedDish} />
           <HarvestMenu
             lang={lang}
             bagQuantities={bagQuantities}

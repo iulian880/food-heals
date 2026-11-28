@@ -1,15 +1,6 @@
-import { PlateScene } from "./PlateScene";
 import { useDialogFocus } from "../hooks/useDialogFocus";
 import { useEffect, useState } from "react";
-import {
-  ArrowClockwise,
-  ArrowsOut,
-  ArrowLeft,
-  ArrowRight,
-  Minus,
-  Plus,
-  X,
-} from "@phosphor-icons/react";
+import { Leaf, Minus, Plus, X } from "@phosphor-icons/react";
 import { UI_COPY, formatPrice, type Dish, type Lang } from "../data/content";
 
 interface DishDetailModalProps {
@@ -26,16 +17,9 @@ export function DishDetailModal({
   onAddMultiple,
 }: DishDetailModalProps) {
   const [quantity, setQuantity] = useState(1);
-  const [exploded, setExploded] = useState(false);
-  const [replay, setReplay] = useState(0);
-  const [angle, setAngle] = useState(0);
-  const [available3D, setAvailable3D] = useState(false);
 
   useEffect(() => {
     setQuantity(1);
-    setExploded(false);
-    setReplay(0);
-    setAngle(0);
   }, [dish?.id]);
 
   const dialogRef = useDialogFocus(Boolean(dish), onClose);
@@ -53,84 +37,36 @@ export function DishDetailModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="dish-studio-panel relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[var(--radius-sharp)] border border-[var(--hairline-chalk-strong)] bg-[var(--surface-chalk)] text-[var(--ink-on-chalk)] shadow-[0_24px_64px_rgba(12,2,6,0.55)]">
-        <div className="dish-observatory">
-          <div className="observatory-top">
-            <span>
-              {lang === "ro" ? "LA MASA CHEFULUI" : "AT THE CHEF’S TABLE"}
-            </span>
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label={UI_COPY.modal.close[lang]}
-              className="observatory-close"
-            >
-              <X size={22} />
-            </button>
-          </div>
-          <PlateScene
-            dish={dish}
-            lang={lang}
-            mode="detail"
-            onAvailability={setAvailable3D}
-            exploded={exploded}
-            replay={replay}
-            angle={angle}
+      <div className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-[var(--radius-sharp)] border border-[var(--hairline-chalk-strong)] bg-[var(--surface-chalk)] text-[var(--ink-on-chalk)] shadow-[0_24px_64px_rgba(12,2,6,0.55)]">
+        {/* Top Photo Band */}
+        <div className="relative aspect-[16/9] sm:aspect-[21/10] w-full bg-[#1a050b] overflow-hidden">
+          <img
+            src={dish.image}
+            alt={dish.name[lang]}
+            className="w-full h-full object-cover object-center"
           />
-          <div className="observatory-hint">
-            {lang === "ro"
-              ? "Trage pentru a roti · Descoperă fiecare detaliu"
-              : "Drag to rotate · Discover every detail"}
-          </div>
-          <fieldset
-            className="observatory-controls"
-            disabled={!available3D}
-            aria-label={lang === "ro" ? "Explorare 3D" : "3D exploration"}
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={UI_COPY.modal.close[lang]}
+            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#1a050b]/85 border border-[var(--hairline-lacquer-strong)] text-[var(--ink-on-lacquer)] inline-flex items-center justify-center hover:border-[var(--accent-saffron)] hover:text-[var(--accent-saffron)] transition-colors cursor-pointer"
           >
-            <button
-              aria-label={lang === "ro" ? "Rotește spre stânga" : "Rotate left"}
-              onClick={() => setAngle((a) => a - 0.45)}
-            >
-              <ArrowLeft size={18} />
-            </button>
-            <button
-              onClick={() => {
-                setExploded(false);
-                setReplay((r) => r + 1);
-                setAngle(0);
-              }}
-            >
-              <ArrowClockwise size={17} />
-              <span>{lang === "ro" ? "Recompune" : "Plate it again"}</span>
-            </button>
-            <button
-              aria-pressed={exploded}
-              onClick={() => setExploded(!exploded)}
-            >
-              <ArrowsOut size={17} />
-              <span>
-                {exploded
-                  ? lang === "ro"
-                    ? "Așază în farfurie"
-                    : "Bring it together"
-                  : lang === "ro"
-                    ? "Ingredientele"
-                    : "The ingredients"}
-              </span>
-            </button>
-            <button
-              aria-label={
-                lang === "ro" ? "Rotește spre dreapta" : "Rotate right"
-              }
-              onClick={() => setAngle((a) => a + 0.45)}
-            >
-              <ArrowRight size={18} />
-            </button>
-          </fieldset>
+            <X size={18} weight="bold" aria-hidden="true" />
+          </button>
+
+          <div className="absolute bottom-4 left-5 flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-[var(--accent-jade)] text-[var(--ink-on-lacquer)] font-mono-tabular text-[11px] font-semibold tracking-[0.07em]">
+              <Leaf size={13} weight="fill" aria-hidden="true" />
+              {UI_COPY.hero.organicBadge[lang]}
+            </span>
+            <span className="px-2.5 py-1 rounded-[2px] bg-[#19050b]/86 text-[var(--accent-saffron)] font-mono-tabular text-[11px] font-medium">
+              {dish.code} · {dish.glycemicLoad[lang]}
+            </span>
+          </div>
         </div>
 
         {/* Specimen Content */}
-        <div className="dish-studio-copy p-6 sm:p-8">
+        <div className="p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
             <div>
               <h2
@@ -270,7 +206,7 @@ export function DishDetailModal({
                 onAddMultiple(dish, quantity);
                 onClose();
               }}
-              className="dish-order-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-3 rounded-[var(--radius-control)] bg-[var(--surface-lacquer)] hover:bg-[#3a0f1e] text-[var(--ink-on-lacquer)] px-7 py-3.5 text-sm font-semibold transition-colors cursor-pointer tabular-nums"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-3 rounded-[var(--radius-control)] bg-[var(--surface-lacquer)] hover:bg-[#3a0f1e] text-[var(--ink-on-lacquer)] px-7 py-3.5 text-sm font-semibold transition-colors cursor-pointer tabular-nums"
             >
               <span>{UI_COPY.modal.addToBag[lang]}</span>
               <span className="text-[var(--accent-saffron)]">
