@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
-import { Leaf, Minus, Plus, X } from '@phosphor-icons/react';
-import { UI_COPY, formatPrice, type Dish, type Lang } from '../data/content';
+import { useDialogFocus } from "../hooks/useDialogFocus";
+import { useEffect, useState } from "react";
+import { Leaf, Minus, Plus, X } from "@phosphor-icons/react";
+import { UI_COPY, formatPrice, type Dish, type Lang } from "../data/content";
 
 interface DishDetailModalProps {
   dish: Dish | null;
@@ -21,25 +22,14 @@ export function DishDetailModal({
     setQuantity(1);
   }, [dish?.id]);
 
-  useEffect(() => {
-    if (!dish) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKey);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', handleKey);
-    };
-  }, [dish, onClose]);
+  const dialogRef = useDialogFocus(Boolean(dish), onClose);
 
   if (!dish) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#130408]/78"
+      ref={dialogRef}
+      className="dish-modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#130408]/78"
       role="dialog"
       aria-modal="true"
       aria-labelledby="dish-modal-title"
@@ -97,7 +87,8 @@ export function DishDetailModal({
           {/* Hairline-Ruled 4-Column Macro Ledger */}
           <div className="mt-6">
             <h3 className="font-mono-tabular text-[11px] uppercase tracking-[0.07em] text-[var(--ink-on-chalk-subtle)]">
-              {UI_COPY.modal.macrosTitle[lang]} · {dish.calories} kcal · {dish.prepMinutes} min
+              {UI_COPY.modal.macrosTitle[lang]} · {dish.calories} kcal ·{" "}
+              {dish.prepMinutes} min
             </h3>
             <div className="mt-2 grid grid-cols-4 border-t border-b border-[var(--hairline-chalk-strong)] divide-x divide-[var(--hairline-chalk)] py-3 text-center font-mono-tabular">
               <div className="px-2">
@@ -167,15 +158,19 @@ export function DishDetailModal({
               <div className="space-y-1.5 text-xs">
                 <p>
                   <strong className="font-mono-tabular uppercase tracking-[0.05em] text-[var(--ink-on-chalk-subtle)]">
-                    {UI_COPY.modal.provenanceTitle[lang]}:{' '}
+                    {UI_COPY.modal.provenanceTitle[lang]}:{" "}
                   </strong>
-                  <span className="text-[var(--ink-on-chalk)]">{dish.farmOrigin[lang]}</span>
+                  <span className="text-[var(--ink-on-chalk)]">
+                    {dish.farmOrigin[lang]}
+                  </span>
                 </p>
                 <p>
                   <strong className="font-mono-tabular uppercase tracking-[0.05em] text-[var(--ink-on-chalk-subtle)]">
-                    {UI_COPY.modal.allergensTitle[lang]}:{' '}
+                    {UI_COPY.modal.allergensTitle[lang]}:{" "}
                   </strong>
-                  <span className="text-[var(--ink-on-chalk)]">{dish.allergens[lang]}</span>
+                  <span className="text-[var(--ink-on-chalk)]">
+                    {dish.allergens[lang]}
+                  </span>
                 </p>
               </div>
             </div>
@@ -215,7 +210,11 @@ export function DishDetailModal({
             >
               <span>{UI_COPY.modal.addToBag[lang]}</span>
               <span className="text-[var(--accent-saffron)]">
-                {formatPrice(dish.priceEur * quantity, dish.priceRon * quantity, lang)}
+                {formatPrice(
+                  dish.priceEur * quantity,
+                  dish.priceRon * quantity,
+                  lang,
+                )}
               </span>
             </button>
           </div>

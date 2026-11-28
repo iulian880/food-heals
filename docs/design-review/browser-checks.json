@@ -1,0 +1,109 @@
+{
+  "viewports": [
+    {
+      "viewport": "1440x900",
+      "lang": "en",
+      "width": 1440,
+      "scroll": 1440,
+      "overflow": [],
+      "imageLoaded": true
+    },
+    {
+      "viewport": "1440x900",
+      "lang": "ro",
+      "width": 1440,
+      "scroll": 1440,
+      "overflow": [],
+      "imageLoaded": true
+    },
+    {
+      "viewport": "390x844",
+      "lang": "en",
+      "width": 390,
+      "scroll": 390,
+      "overflow": [],
+      "imageLoaded": true
+    },
+    {
+      "viewport": "390x844",
+      "lang": "ro",
+      "width": 390,
+      "scroll": 390,
+      "overflow": [],
+      "imageLoaded": true
+    },
+    {
+      "viewport": "320x740",
+      "lang": "en",
+      "width": 320,
+      "scroll": 320,
+      "overflow": [],
+      "imageLoaded": true
+    },
+    {
+      "viewport": "320x740",
+      "lang": "ro",
+      "width": 320,
+      "scroll": 320,
+      "overflow": [],
+      "imageLoaded": true
+    },
+    {
+      "viewport": "768x1024",
+      "lang": "en",
+      "width": 768,
+      "scroll": 768,
+      "overflow": [],
+      "imageLoaded": true
+    },
+    {
+      "viewport": "768x1024",
+      "lang": "ro",
+      "width": 768,
+      "scroll": 768,
+      "overflow": [],
+      "imageLoaded": true
+    }
+  ],
+  "checks": [
+    "1440px en: no horizontal or heading overflow",
+    "1440px en: hero image loaded",
+    "1440px ro: no horizontal or heading overflow",
+    "1440px ro: hero image loaded",
+    "390px en: no horizontal or heading overflow",
+    "390px en: hero image loaded",
+    "390px ro: no horizontal or heading overflow",
+    "390px ro: hero image loaded",
+    "320px en: no horizontal or heading overflow",
+    "320px en: hero image loaded",
+    "320px ro: no horizontal or heading overflow",
+    "320px ro: hero image loaded",
+    "768px en: no horizontal or heading overflow",
+    "768px en: hero image loaded",
+    "768px ro: no horizontal or heading overflow",
+    "768px ro: hero image loaded",
+    "Reduced motion: no active animations; content visible",
+    "Empty bag recovery is visible",
+    "Escape restores focus",
+    "Dietary filtering",
+    "Full menu expansion",
+    "Modal focus wraps backwards",
+    "Modal focus wraps forwards",
+    "Selected dish reaches the bag",
+    "Preview checkout confirmation",
+    "Zone sync reaches concierge",
+    "Invalid form exposes three associated errors",
+    "Valid form transparently confirms local preview",
+    "Partial image failure has named, dimensioned fallback",
+    "Mobile navigation makes background inert",
+    "Mobile navigation restores background",
+    "No JavaScript errors"
+  ],
+  "errors": [],
+  "reducedMotion": {
+    "matches": true,
+    "animations": 0,
+    "transform": "none",
+    "visible": true
+  }
+}

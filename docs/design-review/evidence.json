@@ -1,0 +1,68 @@
+{
+  "contract": "contract.md: bilingual restaurant showcase; primary menu discovery; cinematic editorial design; native scrolling; reduced-motion, focus management and honest preview states.",
+  "targetViewports": [
+    "1440x900",
+    "390x844"
+  ],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Native keyboard tests verified Escape, forward/backward focus wrapping, invoking-control focus return, inert background and restoration. Form validation exposes three associated errors. Reduced-motion emulation produced zero active animations with all content visible. Lighthouse accessibility 100 on desktop and mobile; decorative labels remain a separate agentic-label heuristic warning."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "EN/RO checked at 1440x900, 390x844, 320x740 and 768x1024 without document or heading overflow. Visually reviewed desktop hero, menu, kitchen, plans and neighbourhood plus mobile hero, menu, plans and concierge."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "Hero has a fixed viewport frame and priority loading; menu images use reserved aspect ratios and lazy loading. Verified image naturalWidth and stable page width after load."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "Empty initial bag displays an explanation and an Explore Menu recovery link; browser workflow exercised this state."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "Empty inquiry submission displays three field errors and focuses the linked error summary; valid corrections reach confirmation."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "Dispatched a failed dish-image event; verified a named botanical fallback occupies over 100px of reserved image space while other menu content stays available."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "Verified dish add, preview checkout, area sync and valid form confirmation; inquiry explicitly says no external email was sent."
+    },
+    "permission": {
+      "status": "not-applicable",
+      "reason": "Static local preview has no external submission, payment, login or protected API."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "1440x900",
+      "artifact": "1440-en-hero.jpg",
+      "observation": "Full-width culinary artwork, readable two-line title, persistent navigation and menu action; plate and chef hand retain visual prominence."
+    },
+    {
+      "viewport": "1440x900",
+      "artifact": "1440-ro-hero.jpg",
+      "observation": "Romanian headline and native diacritics fit with the same hierarchy."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "390-en-hero.jpg",
+      "observation": "Food crop, stacked typography and primary action fit mobile without horizontal overflow."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "390-ro-hero.jpg",
+      "observation": "Longer Romanian headline stays inside the mobile frame."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "mobile-concierge.jpg",
+      "observation": "Labels, single-column fields and submit control fit the narrow screen; keyboard focus indicator remains visible."
+    }
+  ]
+}

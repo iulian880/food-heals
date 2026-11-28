@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useDialogFocus } from "../hooks/useDialogFocus";
+import { useEffect, useState } from "react";
 import {
   CheckCircle,
   Clock,
@@ -7,7 +8,7 @@ import {
   Plus,
   Trash,
   X,
-} from '@phosphor-icons/react';
+} from "@phosphor-icons/react";
 import {
   DELIVERY_ZONES,
   DISHES,
@@ -17,8 +18,8 @@ import {
   type DeliveryZoneId,
   type Lang,
   type SubscriptionPlan,
-} from '../data/content';
-import type { PlanCadence } from './SubscriptionLedger';
+} from "../data/content";
+import type { PlanCadence } from "./SubscriptionLedger";
 
 interface BagDrawerProps {
   open: boolean;
@@ -26,7 +27,7 @@ interface BagDrawerProps {
   activeZoneId: DeliveryZoneId;
   onSelectZone: (id: DeliveryZoneId) => void;
   bagQuantities: Record<string, number>;
-  selectedPlanId: SubscriptionPlan['id'] | null;
+  selectedPlanId: SubscriptionPlan["id"] | null;
   selectedCadence: PlanCadence;
   onUpdateQty: (dishId: string, delta: number) => void;
   onRemovePlan: () => void;
@@ -49,22 +50,10 @@ export function BagDrawer({
 }: BagDrawerProps) {
   const [orderPlaced, setOrderPlaced] = useState(false);
 
+  const dialogRef = useDialogFocus(open, onClose);
   useEffect(() => {
-    if (!open) {
-      setOrderPlaced(false);
-      return;
-    }
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKey);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', handleKey);
-    };
-  }, [open, onClose]);
+    if (!open) setOrderPlaced(false);
+  }, [open]);
 
   if (!open) return null;
 
@@ -80,31 +69,39 @@ export function BagDrawer({
     .filter(Boolean) as { dish: (typeof DISHES)[number]; qty: number }[];
 
   const selectedPlan = selectedPlanId
-    ? SUBSCRIPTION_PLANS.find((p) => p.id === selectedPlanId) ?? null
+    ? (SUBSCRIPTION_PLANS.find((p) => p.id === selectedPlanId) ?? null)
     : null;
 
   const dishCount = items.reduce((sum, item) => sum + item.qty, 0);
-  const dishesEur = items.reduce((sum, item) => sum + item.dish.priceEur * item.qty, 0);
-  const dishesRon = items.reduce((sum, item) => sum + item.dish.priceRon * item.qty, 0);
+  const dishesEur = items.reduce(
+    (sum, item) => sum + item.dish.priceEur * item.qty,
+    0,
+  );
+  const dishesRon = items.reduce(
+    (sum, item) => sum + item.dish.priceRon * item.qty,
+    0,
+  );
 
   const planEur = selectedPlan
-    ? selectedCadence === 'monthly'
+    ? selectedCadence === "monthly"
       ? selectedPlan.monthlyEur
       : selectedPlan.weeklyEur
     : 0;
   const planRon = selectedPlan
-    ? selectedCadence === 'monthly'
+    ? selectedCadence === "monthly"
       ? selectedPlan.monthlyRon
       : selectedPlan.weeklyRon
     : 0;
 
   const freeDelivery =
     dishCount >= 2 ||
-    (selectedPlan !== null && selectedPlan.id !== 'starter') ||
+    (selectedPlan !== null && selectedPlan.id !== "starter") ||
     (dishCount === 0 && selectedPlan !== null);
 
-  const deliveryFeeEur = freeDelivery || (dishCount === 0 && !selectedPlan) ? 0 : 2.5;
-  const deliveryFeeRon = freeDelivery || (dishCount === 0 && !selectedPlan) ? 0 : 12;
+  const deliveryFeeEur =
+    freeDelivery || (dishCount === 0 && !selectedPlan) ? 0 : 2.5;
+  const deliveryFeeRon =
+    freeDelivery || (dishCount === 0 && !selectedPlan) ? 0 : 12;
 
   const totalEur = dishesEur + planEur + deliveryFeeEur;
   const totalRon = dishesRon + planRon + deliveryFeeRon;
@@ -112,7 +109,8 @@ export function BagDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-[#130408]/75"
+      ref={dialogRef}
+      className="bag-drawer-overlay fixed inset-0 z-50 flex justify-end bg-[#130408]/75"
       role="dialog"
       aria-modal="true"
       aria-labelledby="bag-drawer-title"
@@ -146,7 +144,11 @@ export function BagDrawer({
               htmlFor="bag-zone-select"
               className="inline-flex items-center gap-1.5 text-[var(--ink-on-lacquer-muted)]"
             >
-              <MapPin size={14} className="text-[var(--accent-saffron)]" aria-hidden="true" />
+              <MapPin
+                size={14}
+                className="text-[var(--accent-saffron)]"
+                aria-hidden="true"
+              />
               <span>{UI_COPY.drawer.deliveringTo[lang]}:</span>
             </label>
             <div className="flex items-center gap-2 font-mono-tabular">
@@ -184,7 +186,8 @@ export function BagDrawer({
                 {UI_COPY.drawer.confirmedBody[lang]}
               </p>
               <p className="mt-3 font-mono-tabular text-xs text-[var(--accent-jade)] font-semibold">
-                {activeZone.name} · {activeZone.etaMinutes} min · {activeZone.hubLabel[lang]}
+                {activeZone.name} · {activeZone.etaMinutes} min ·{" "}
+                {activeZone.hubLabel[lang]}
               </p>
               <button
                 type="button"
@@ -224,11 +227,11 @@ export function BagDrawer({
                         {selectedPlan.name[lang]}
                       </h3>
                       <p className="font-mono-tabular text-[11px] text-[var(--accent-saffron)] mt-0.5">
-                        {UI_COPY.drawer.selectedPlanLabel[lang]} ·{' '}
-                        {formatPrice(planEur, planRon, lang)}{' '}
-                        {selectedPlan.id === 'starter'
+                        {UI_COPY.drawer.selectedPlanLabel[lang]} ·{" "}
+                        {formatPrice(planEur, planRon, lang)}{" "}
+                        {selectedPlan.id === "starter"
                           ? UI_COPY.plans.perMealSingle[lang]
-                          : selectedCadence === 'monthly'
+                          : selectedCadence === "monthly"
                             ? UI_COPY.plans.perMonth[lang]
                             : UI_COPY.plans.perWeek[lang]}
                       </p>
@@ -248,7 +251,10 @@ export function BagDrawer({
               {items.length > 0 && (
                 <ul className="divide-y divide-[var(--hairline-chalk)] border-t border-b border-[var(--hairline-chalk)]">
                   {items.map(({ dish, qty }) => (
-                    <li key={dish.id} className="py-4 flex items-center gap-3.5">
+                    <li
+                      key={dish.id}
+                      className="py-4 flex items-center gap-3.5"
+                    >
                       <img
                         src={dish.image}
                         alt={dish.name[lang]}
@@ -259,8 +265,8 @@ export function BagDrawer({
                           {dish.name[lang]}
                         </h3>
                         <p className="font-mono-tabular text-xs text-[var(--ink-on-chalk-subtle)] mt-0.5">
-                          {dish.proteinGrams}g {UI_COPY.hero.proteinUnit[lang]} ·{' '}
-                          {formatPrice(dish.priceEur, dish.priceRon, lang)}
+                          {dish.proteinGrams}g {UI_COPY.hero.proteinUnit[lang]}{" "}
+                          · {formatPrice(dish.priceEur, dish.priceRon, lang)}
                         </p>
 
                         <div className="mt-2.5 flex items-center justify-between gap-2">
@@ -291,7 +297,11 @@ export function BagDrawer({
                           </div>
 
                           <span className="font-mono-tabular text-sm font-semibold text-[var(--ink-on-chalk)]">
-                            {formatPrice(dish.priceEur * qty, dish.priceRon * qty, lang)}
+                            {formatPrice(
+                              dish.priceEur * qty,
+                              dish.priceRon * qty,
+                              lang,
+                            )}
                           </span>
                         </div>
                       </div>

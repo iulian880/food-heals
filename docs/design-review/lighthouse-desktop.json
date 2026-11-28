@@ -1,0 +1,13 @@
+{
+  "url": "http://127.0.0.1:4173/",
+  "categories": {
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1,
+    "agentic-browsing": 0.67
+  },
+  "remainingAudits": [
+    "label-content-name-mismatch",
+    "llms-txt"
+  ]
+}
