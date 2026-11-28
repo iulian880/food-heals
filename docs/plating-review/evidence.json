@@ -1,0 +1,65 @@
+{
+  "contract": "../design-review/contract.md: Plating Atelier / 3D extension. Eight actual geometric plates, reversible scroll assembly, inspect/replay/separate/rotate controls, accessible dish details, mobile fit and photographic WebGL fallback.",
+  "targetViewports": ["1440x900", "390x844"],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Browser checks verified keyboard rotation, modal focus wrapping, Escape and invoking-control focus return. Reduced motion starts assembled; explicit separation works instantly. Controls have accessible labels and unavailable controls are disabled. Visual review confirmed visible focus outlines and readable controls. Existing bilingual keyboard and form regression checks also passed."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "Visually reviewed desktop atelier, studio, soup and tartine models, plus the Romanian mobile atelier and studio. Automated checks verified document and control fit at 390px and 320px. Existing EN/RO regression passed at 1440x900, 768x1024, 390x844 and 320x740."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "Scenes reserve their frame and retain the named photograph while the renderer loads. Browser check confirmed no WebGL canvas before the atelier enters the lazy-load area, followed by a ready canvas in the same frame."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "The existing empty bag recovery still passes the showcase regression. The atelier always has four configured dishes and the menu eight."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "Intercepted WebGL context creation to return null. The studio retained the dish title, details and photograph and displayed its unavailable state. No uncaught page errors occurred in the normal interaction suite."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "Dispatched webglcontextlost on a working studio canvas. It changed to photographic fallback, disabled 3D controls and retained the usable dish content and ordering. mobile-fallback.jpg records this state."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "Thirty plating checks passed: scroll and reverse-scroll assembly, all eight models, automatic composition, replay, separation, button and drag rotation, add-to-bag, keyboard, mobile fit, reduced motion and disposal. The separate 32-check showcase regression also passed. See browser-checks.json and ../design-review/browser-checks.json."
+    },
+    "permission": {
+      "status": "not-applicable",
+      "reason": "The browser draws local authored geometry with no external model service, protected API, login, payment or external form submission."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "1440x900",
+      "artifact": "desktop-exploded.jpg",
+      "observation": "Ingredient groups hover separately above the gold-rimmed dark ceramic plate at the beginning of the scroll sequence."
+    },
+    {
+      "viewport": "1440x900",
+      "artifact": "desktop-assembled.jpg",
+      "observation": "The same ingredients form the final dish; editorial text stays separate from the large plate and the inspect action is visible."
+    },
+    {
+      "viewport": "1440x900",
+      "artifact": "desktop-detail.jpg",
+      "observation": "The studio places a large rotatable plate beside readable nutritional, ingredient and ordering content. Replay and separation controls sit below the model."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "mobile-atelier.jpg",
+      "observation": "Romanian title, assembled plate, dish selector and inspect action fit the narrow viewport in a vertical composition."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "mobile-detail.jpg",
+      "observation": "The model and four controls fit above the Romanian dish description; the studio scrolls vertically to the remaining details."
+    }
+  ]
+}

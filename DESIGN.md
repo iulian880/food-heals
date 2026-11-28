@@ -37,3 +37,15 @@ The main navigation remains available during scrolling. Dialogs lock background 
 All forms have visible labels. Validation links to the corresponding field and focuses the error summary. Confirmation explicitly states that this showcase sends no email and charges no payment. Image containers reserve their layout and provide a named botanical fallback if an image fails.
 
 Validation evidence and screenshots live in `docs/design-review/`. The browser script is `scripts/verify-showcase.mjs`; it uses an independently provided Puppeteer installation rather than adding a production dependency.
+
+## The Plating Atelier
+
+The menu now uses authored Three.js culinary miniatures for all eight recipes. These are stylized geometric interpretations, not photogrammetry or downloaded 3D food scans. Dark speckled ceramic, fine brass rings and physical food materials share the editorial palette.
+
+A sticky atelier between philosophy and menu composes a plate as the visitor scrolls: sauce/grains first, then the main ingredient, produce and garnish. Four signature dishes can be selected without leaving the scene. Scrolling back separates them again. Each menu card contains its own matching 3D plate, and selecting it opens a two-column studio with replay, separation, drag rotation and equivalent button controls.
+
+Three.js is dynamically imported near the viewport. Models batch small shapes by material, cap device pixel ratio, skip unchanged assembled frames and suspend drawing when hidden or behind an inert dialog background. Far-offscreen scenes release the canvas, renderer, geometries, textures and environment maps. Photographs preserve the menu and ordering when WebGL is unavailable or lost. Unavailable 3D controls are disabled.
+
+Reduced-motion visitors receive an already assembled plate and no long pinned sequence. Explicit ingredient separation and rotation still work instantly. The 3D runtime follows the renderer lifecycle described in the [official Three.js documentation](https://threejs.org/docs/pages/WebGLRenderer).
+
+Run `scripts/verify-plating.mjs` with `PUPPETEER_MODULE` and optionally `SHOWCASE_URL` / `CHROME_PATH` for scroll, replay, drag, all eight models, keyboard focus, mobile fit, reduced motion, WebGL loss and offscreen disposal checks. Evidence: `docs/plating-review/`.

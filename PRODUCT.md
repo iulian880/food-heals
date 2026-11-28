@@ -27,3 +27,7 @@ This is a showcase, not an operational restaurant backend. Menus, prices, proven
 React, TypeScript, Vite, Tailwind CSS and GSAP/ScrollTrigger. Local fonts and images, relative asset URLs, static production deployment. The design system and motion behavior are described in `DESIGN.md`.
 
 Keyboard-accessible overlays, focus restoration, visible focus, responsive layouts and reduced-motion support are part of the experience. Browser evidence is recorded in `docs/design-review/`.
+
+## 3D discovery
+
+Scroll-driven ingredient assembly, eight authored 3D plate miniatures and an interactive dish studio extend the discovery journey. Replay, separation and drag/button rotation work alongside the existing ingredients, allergens and ordering. Reduced motion uses immediate transitions; unavailable WebGL falls back to the existing food photography. No external model provider or paid runtime is used.

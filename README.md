@@ -39,3 +39,9 @@ node scripts/verify-showcase.mjs
 ```
 
 `SHOWCASE_URL` defaults to `http://127.0.0.1:5173`. Visual evidence is saved to `docs/design-review/`. Design decisions are documented in `DESIGN.md`; the generated hero asset record is in `docs/design-review/hero-asset.md`.
+
+## Interactive 3D plating
+
+The Plating Atelier assembles real geometric ingredients on scroll. All eight menu plates have a 3D miniature; click one to replay the plating, separate ingredients or rotate it by dragging or using buttons. Models are authored in `src/three/plateModel.ts`, and the lazily loaded scene lifecycle is in `src/three/plateScene.ts`. Photographs remain available as a WebGL fallback.
+
+Run `scripts/verify-plating.mjs` with the same Puppeteer environment above (default URL: `http://127.0.0.1:4173`). Evidence is in `docs/plating-review/`. These are stylized illustrative models rather than scans of real dishes.
