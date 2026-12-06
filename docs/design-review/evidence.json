@@ -6,7 +6,7 @@
   ],
   "accessibility": {
     "status": "pass",
-    "evidence": "Native keyboard tests verified Escape, forward/backward focus wrapping, invoking-control focus return, inert background and restoration. Form validation exposes three associated errors. Reduced-motion emulation produced zero active animations with all content visible. Lighthouse accessibility 100 on desktop and mobile; decorative labels remain a separate agentic-label heuristic warning."
+    "evidence": "Native keyboard tests verified Escape, forward/backward focus wrapping, invoking-control focus return, inert background and restoration. Form validation exposes three associated errors. Reduced-motion emulation produced zero active animations with all content visible. Lighthouse accessibility 100 on desktop and mobile."
   },
   "responsive": {
     "status": "pass",

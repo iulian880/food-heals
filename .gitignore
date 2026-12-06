@@ -4,9 +4,3 @@ dist/
 .DS_Store
 .env
 .env.local
-.impeccable/questions/
-.impeccable/mocks/
-.impeccable/review/
-.impeccable/build/
-.impeccable/reference/
-.impeccable/config.local.json

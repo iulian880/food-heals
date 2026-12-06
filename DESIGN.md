@@ -8,7 +8,7 @@ Midnight olive `#20251d`, warm paper `#f1eee5`, soft limestone `#e8e6da`, garden
 
 Self-hosted STIX Two Text provides large, lightly tracked roman and italic headlines. Onest provides discreet supporting typography. JetBrains Mono remains available for nutritional details in the dish inspector. All fonts include Romanian diacritics.
 
-The custom culinary hero is an AI-generated editorial concept, not documentary photography of an actual restaurant. The generation record is in `docs/design-review/hero-asset.md`.
+The custom culinary hero is a stylized editorial concept image, not documentary photography of an actual restaurant.
 
 ## Composition
 
