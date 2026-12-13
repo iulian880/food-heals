@@ -39,10 +39,8 @@ try {
     });
     await page.goto(base, { waitUntil: "networkidle0" });
     await settle();
-    for (const lang of ["en", "ro"]) {
-      await page.click(
-        `.language-switch button:nth-child(${lang === "en" ? 1 : 2})`,
-      );
+    for (const lang of ["ro", "en"]) {
+      await page.click(`.language-switch button[data-lang="${lang}"]`);
       await settle();
       const layout = await page.evaluate(() => ({
         width: innerWidth,
@@ -97,7 +95,7 @@ try {
       motion.transform === "none",
   );
   results.reducedMotion = motion;
-  await page.click(".language-switch button:first-child");
+  await page.click('.language-switch button[data-lang="en"]');
   await page.click(".bag-button");
   check(
     "Empty bag recovery is visible",

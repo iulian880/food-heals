@@ -52,12 +52,12 @@ function getOriginCenter(sourceEl?: HTMLElement | null) {
 export function App() {
   const [lang, setLang] = useState<Lang>(() => {
     try {
-      const saved = window.localStorage.getItem("food-heals-lang");
+      const saved = window.localStorage.getItem("food-heals-lang-v2");
       if (saved === "en" || saved === "ro") return saved;
     } catch {
       // Ignore storage access errors
     }
-    return "en";
+    return "ro";
   });
 
   const [favoriteIds, setFavoriteIds] = useState<string[]>(() => {
@@ -93,12 +93,16 @@ export function App() {
       lang === "ro"
         ? "food-heals — Gust firesc. Un pic sălbatic. · Timișoara"
         : "food-heals — Good food. A little wild. · Timișoara";
+  }, [lang]);
+
+  const handleChangeLang = (nextLang: Lang) => {
+    setLang(nextLang);
     try {
-      window.localStorage.setItem("food-heals-lang", lang);
+      window.localStorage.setItem("food-heals-lang-v2", nextLang);
     } catch {
       // Ignore storage access errors
     }
-  }, [lang]);
+  };
 
   useEffect(() => {
     try {
@@ -278,7 +282,7 @@ export function App() {
 
         <HeroVerticalPass
           lang={lang}
-          onChangeLang={setLang}
+          onChangeLang={handleChangeLang}
           bagCount={bagCount}
           onOpenBag={() => {
             setToast(null);

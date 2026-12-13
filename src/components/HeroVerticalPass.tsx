@@ -56,10 +56,11 @@ export function HeroVerticalPass({
             role="group"
             aria-label={ro ? "Limba" : "Language"}
           >
-            {(["en", "ro"] as const).map((l) => (
+            {(["ro", "en"] as const).map((l) => (
               <button
                 key={l}
                 type="button"
+                data-lang={l}
                 aria-pressed={lang === l}
                 onClick={() => onChangeLang(l)}
               >
