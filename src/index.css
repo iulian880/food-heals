@@ -1853,13 +1853,15 @@ h2 em {
     margin-bottom: 25px;
   }
   .menu-filters {
-    overflow-x: auto;
-    gap: 24px;
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: 2px 18px;
+    padding: 6px 0;
     max-width: 100%;
   }
   .menu-filters button {
     font-size: 10px;
-    min-height: 51px;
+    min-height: 38px;
   }
   .menu-sort {
     align-self: flex-end;
@@ -3326,15 +3328,15 @@ h2 em {
 
 @media (max-width: 760px) {
   .course-tabs-bar {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: 6px;
-    scrollbar-width: none;
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: 8px;
+    margin-bottom: 18px;
   }
   .course-tab {
-    flex-shrink: 0;
-    padding: 9px 14px;
+    padding: 8px 13px;
     font-size: 11px;
+    gap: 7px;
   }
   .course-subtitle-strip {
     flex-direction: column;
