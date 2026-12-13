@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "@phosphor-icons/react";
 import { type Lang } from "../data/content";
-import { EditorialImage, MagneticLink } from "./ExperienceDetails";
+import { BrandStar, EditorialImage, MagneticLink } from "./ExperienceDetails";
 
 export function CulinaryRitual({ lang }: { lang: Lang }) {
   const ro = lang === "ro";
@@ -78,7 +78,7 @@ export function CulinaryRitual({ lang }: { lang: Lang }) {
           <article key={title} data-reveal>
             <span className="ritual-number">
               0{i + 1}
-              <span>✳</span>
+              <span><BrandStar /></span>
             </span>
             <h3>{title}</h3>
             <p>{body}</p>

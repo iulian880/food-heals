@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUpRight, Bag, List, X } from "@phosphor-icons/react";
 import { type Lang } from "../data/content";
-import { MagneticLink } from "./ExperienceDetails";
+import { BrandStar, MagneticLink } from "./ExperienceDetails";
 import { useDialogFocus } from "../hooks/useDialogFocus";
 
 interface HeroProps {
@@ -37,7 +37,7 @@ export function HeroVerticalPass({
     <>
       <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
         <a className="wordmark" href="#top" aria-label="food-heals — Home">
-          food<span className="brand-star">✳</span>heals
+          food<span className="brand-star"><BrandStar /></span>heals
           <span className="wordmark-dot">®</span>
         </a>
         <nav

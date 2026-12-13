@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "@phosphor-icons/react";
 import { type Lang } from "../data/content";
-import { Botanical, EditorialImage } from "./ExperienceDetails";
+import { Botanical, BrandStar, EditorialImage } from "./ExperienceDetails";
 
 export function Philosophy({ lang }: { lang: Lang }) {
   const ro = lang === "ro";
@@ -37,7 +37,7 @@ export function Philosophy({ lang }: { lang: Lang }) {
             ))}
           </h2>
           <div className="philosophy-detail" data-reveal>
-            <span className="small-flower">✳</span>
+            <span className="small-flower"><BrandStar /></span>
             <p>
               {ro
                 ? "Luăm ce ne oferă sezonul și lăsăm ingredientele să vorbească. Fără scurtături. Doar gust, grijă și ceva ce nu încape într-o rețetă."

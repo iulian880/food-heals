@@ -1,6 +1,6 @@
 import { ArrowUpRight, ArrowUp } from "@phosphor-icons/react";
 import { type Lang } from "../data/content";
-import { MagneticLink } from "./ExperienceDetails";
+import { BrandStar, MagneticLink } from "./ExperienceDetails";
 export function Footer({ lang }: { lang: Lang }) {
   const ro = lang === "ro";
   return (
@@ -44,7 +44,7 @@ export function Footer({ lang }: { lang: Lang }) {
         </a>
       </div>
       <div className="footer-wordmark" aria-hidden="true">
-        food<span>✳</span>heals
+        food<span><BrandStar /></span>heals
       </div>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} food-heals</span>

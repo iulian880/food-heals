@@ -7,6 +7,7 @@ import {
   type Lang,
   type SubscriptionPlan,
 } from "../data/content";
+import { BrandStar } from "./ExperienceDetails";
 export type PlanCadence = "monthly" | "weekly";
 interface Props {
   lang: Lang;
@@ -84,8 +85,9 @@ export function SubscriptionLedger({
                   0{i + 1} / {plan.name[lang]}
                 </span>
                 {plan.highlighted && (
-                  <span>
-                    {ro ? "FAVORITUL CASEI" : "THE HOUSE FAVOURITE"} ✳
+                  <span className="plan-fav-tag">
+                    {ro ? "FAVORITUL CASEI" : "THE HOUSE FAVOURITE"}{" "}
+                    <BrandStar />
                   </span>
                 )}
               </div>

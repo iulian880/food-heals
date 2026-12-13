@@ -346,7 +346,12 @@ export function FloatingBagDock({
       </div>
       <div className="floating-bag-meta">
         <span className="floating-bag-count">
-          {bagCount} {bagCount === 1 ? (ro ? "produs" : "item") : ro ? "produse" : "items"}
+          <span className="floating-bag-count-full">
+            {bagCount} {bagCount === 1 ? (ro ? "produs" : "item") : ro ? "produse" : "items"}
+          </span>
+          <span className="floating-bag-count-short font-mono-tabular" aria-hidden="true">
+            ×{bagCount}
+          </span>
         </span>
         {totalCalories > 0 && (
           <span className="floating-bag-macros font-mono-tabular">

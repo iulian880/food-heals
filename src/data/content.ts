@@ -1680,7 +1680,7 @@ export const DELIVERY_ZONES: DeliveryZone[] = [
       ro: 'Punct Livrare Sud · Calea Timișoarei',
     },
     hours: '08:30 – 21:30',
-    image: './assets/zones/banat-harvest.jpg',
+    image: './assets/zones/giroc-greenhouse.jpg',
     dailyCapacity: {
       en: 'Dedicated south-corridor electric fleet · Zero batch stacking',
       ro: 'Flotă electrică dedicată coridorului de sud · Livrare directă',
@@ -1709,7 +1709,7 @@ export const DELIVERY_ZONES: DeliveryZone[] = [
       ro: 'Punct Livrare Nord · Bd. Petre Țuțea',
     },
     hours: '08:00 – 22:00',
-    image: './assets/zones/timisoara-unirii.jpg',
+    image: './assets/zones/dumbravita-forest.jpg',
     dailyCapacity: {
       en: 'Scheduled family dinner windows & instant lunch drop',
       ro: 'Ferestre programate pentru cine de familie & livrare rapidă la prânz',
@@ -1738,7 +1738,7 @@ export const DELIVERY_ZONES: DeliveryZone[] = [
       ro: 'Punct Livrare Est · Calea Moșniței',
     },
     hours: '09:00 – 21:30',
-    image: './assets/zones/chef-kitchen.jpg',
+    image: './assets/zones/mosnita-farm.jpg',
     dailyCapacity: {
       en: 'Thermal stoneware transport preserving 68°C serving heat',
       ro: 'Transport termo-ceramic care păstrează 68°C la servire',
@@ -1767,7 +1767,7 @@ export const DELIVERY_ZONES: DeliveryZone[] = [
       ro: 'Punct Livrare Aeroport · Calea Lugojului',
     },
     hours: '08:30 – 21:30',
-    image: './assets/zones/banat-harvest.jpg',
+    image: './assets/zones/ghiroda-orchard.jpg',
     dailyCapacity: {
       en: 'Fast business-park & residential drop along Calea Lugojului',
       ro: 'Livrare rapidă în parcurile de birouri și zonele rezidențiale',

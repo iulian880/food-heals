@@ -20,7 +20,7 @@ import {
   type Lang,
   type MenuCourse,
 } from "../data/content";
-import { EditorialImage } from "./ExperienceDetails";
+import { BrandStar, EditorialImage } from "./ExperienceDetails";
 
 interface Props {
   lang: Lang;
@@ -173,7 +173,7 @@ export function HarvestMenu({
           <em>{ro ? "în farfurie și pahar." : "on plate & glass."}</em>
         </h2>
         <div>
-          <span className="small-flower">✳</span>
+          <span className="small-flower"><BrandStar /></span>
           <p>
             {ro
               ? "Douăzeci și două de creații curate: preparate gătite pe foc viu, aperitive fine, elixiruri presate la rece și sosuri făcute zilnic în bucătăria noastră."

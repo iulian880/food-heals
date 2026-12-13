@@ -1,4 +1,5 @@
 import { type Lang } from "../data/content";
+import { BrandStar } from "./ExperienceDetails";
 
 export function ProvenanceRibbon({ lang }: { lang: Lang }) {
   const ro = lang === "ro";
@@ -28,7 +29,7 @@ export function ProvenanceRibbon({ lang }: { lang: Lang }) {
             {items.map((text) => (
               <span className="provenance-item" key={`${dup}-${text}`}>
                 <span>{text}</span>
-                <span className="provenance-star">✳</span>
+                <span className="provenance-star"><BrandStar /></span>
               </span>
             ))}
           </div>

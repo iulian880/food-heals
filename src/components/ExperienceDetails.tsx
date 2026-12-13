@@ -1,6 +1,29 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import gsap from "gsap";
 
+export function BrandStar({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      className={`brand-star-svg ${className}`}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
+      <g
+        stroke="currentColor"
+        strokeWidth="1.45"
+        strokeLinecap="round"
+      >
+        <line x1="12" y1="2.2" x2="12" y2="21.8" />
+        <line x1="2.2" y1="12" x2="21.8" y2="12" />
+        <line x1="5.07" y1="5.07" x2="18.93" y2="18.93" />
+        <line x1="18.93" y1="5.07" x2="5.07" y2="18.93" />
+      </g>
+      <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+    </svg>
+  );
+}
+
 export function Botanical({ className = "" }: { className?: string }) {
   return (
     <svg
