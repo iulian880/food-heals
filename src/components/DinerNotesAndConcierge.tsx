@@ -2,16 +2,26 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowUpRight, Check } from "@phosphor-icons/react";
 import {
   DELIVERY_ZONES,
+  DINER_NOTES,
   UI_COPY,
+  getItemById,
   type DeliveryZoneId,
+  type Dish,
   type Lang,
 } from "../data/content";
 import { Botanical } from "./ExperienceDetails";
+
 interface Props {
   lang: Lang;
   activeZoneId: DeliveryZoneId;
+  onInspectDish?: (dish: Dish) => void;
 }
-export function DinerNotesAndConcierge({ lang, activeZoneId }: Props) {
+
+export function DinerNotesAndConcierge({
+  lang,
+  activeZoneId,
+  onInspectDish,
+}: Props) {
   const ro = lang === "ro";
   const [values, setValues] = useState({
     name: "",
@@ -24,9 +34,11 @@ export function DinerNotesAndConcierge({ lang, activeZoneId }: Props) {
   >({});
   const [submitted, setSubmitted] = useState(false);
   const summary = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     setValues((v) => ({ ...v, zone: activeZoneId }));
   }, [activeZoneId]);
+
   const submit = (event: FormEvent) => {
     event.preventDefault();
     const next: typeof errors = {};
@@ -44,12 +56,54 @@ export function DinerNotesAndConcierge({ lang, activeZoneId }: Props) {
       requestAnimationFrame(() => summary.current?.focus());
     }
   };
+
   return (
     <section
       id="concierge"
       className="concierge section-pad"
       aria-labelledby="concierge-heading"
     >
+      {/* Editorial Table Notes Strip */}
+      <div className="diner-notes-band" data-reveal>
+        <div className="diner-notes-head">
+          <span className="eyebrow">
+            {ro ? "NOTE DE LA MASĂ · TIMIȘOARA" : "TABLE NOTES · TIMIȘOARA"}
+          </span>
+          <span className="diner-notes-disclaimer">
+            {UI_COPY.notes.illustrativeNotice[lang]}
+          </span>
+        </div>
+        <div className="diner-notes-grid">
+          {DINER_NOTES.map((note, idx) => {
+            const linkedDish = getItemById(note.dishId);
+            return (
+              <figure key={note.id} className="diner-note-card">
+                <span className="diner-note-num font-mono-tabular">
+                  0{idx + 1}
+                </span>
+                <blockquote>“{note.quote[lang]}”</blockquote>
+                <figcaption>
+                  <div>
+                    <strong>{note.author}</strong>
+                    <span>{note.zone}</span>
+                  </div>
+                  {linkedDish && onInspectDish && (
+                    <button
+                      type="button"
+                      className="diner-note-dish"
+                      onClick={() => onInspectDish(linkedDish)}
+                    >
+                      <span>{note.favoriteDish[lang]}</span>
+                      <ArrowUpRight size={13} aria-hidden="true" />
+                    </button>
+                  )}
+                </figcaption>
+              </figure>
+            );
+          })}
+        </div>
+      </div>
+
       <div className="section-index" data-reveal>
         <span>06 / {ro ? "SĂ STĂM DE VORBĂ" : "LET’S TALK GOOD FOOD"}</span>
         <span>{ro ? "EȘTI BINEVENIT" : "THERE’S ROOM FOR YOU"}</span>
@@ -91,6 +145,7 @@ export function DinerNotesAndConcierge({ lang, activeZoneId }: Props) {
                   : "Your message was validated in this showcase. No external email has been sent."}
               </p>
               <button
+                type="button"
                 className="text-link"
                 onClick={() => {
                   setSubmitted(false);

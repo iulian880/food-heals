@@ -30,6 +30,7 @@ export function HeroVerticalPass({
   const links = [
     { href: "#philosophy", label: ro ? "Filosofia" : "Our philosophy" },
     { href: "#menu", label: ro ? "Meniul" : "The menu" },
+    { href: "#tasting", label: ro ? "Degustare" : "Tasting" },
     { href: "#ritual", label: ro ? "Bucătăria" : "The kitchen" },
   ];
   return (
@@ -58,6 +59,7 @@ export function HeroVerticalPass({
             {(["en", "ro"] as const).map((l) => (
               <button
                 key={l}
+                type="button"
                 aria-pressed={lang === l}
                 onClick={() => onChangeLang(l)}
               >
@@ -66,18 +68,26 @@ export function HeroVerticalPass({
             ))}
           </div>
           <button
-            className="bag-button"
+            type="button"
+            data-bag-target
+            className={`bag-button ${bagCount > 0 ? "has-items" : ""}`}
             onClick={onOpenBag}
             aria-label={`${ro ? "Deschide coșul" : "Open bag"} (${bagCount.toString().padStart(2, "0")})`}
           >
-            <Bag size={19} />
-            <span>{bagCount.toString().padStart(2, "0")}</span>
+            <span className="bag-icon-wrap" aria-hidden="true">
+              <Bag size={19} weight={bagCount > 0 ? "fill" : "regular"} />
+              {bagCount > 0 && <span className="bag-live-dot" />}
+            </span>
+            <span className="bag-count-num font-mono-tabular" key={bagCount}>
+              {bagCount.toString().padStart(2, "0")}
+            </span>
           </button>
           <a href="#concierge" className="header-contact">
             {ro ? "Hai la masă" : "Come to the table"}
             <ArrowUpRight size={17} />
           </a>
           <button
+            type="button"
             className="mobile-menu-toggle"
             onClick={() => setMenuOpen(true)}
             aria-label={ro ? "Deschide navigația" : "Open navigation"}
@@ -137,13 +147,19 @@ export function HeroVerticalPass({
           <div className="hero-bottom-copy hero-detail">
             <p>
               {ro
-                ? "Ingrediente de sezon, mâini pricepute și bucuria de a mânca bine. Din bucătăria noastră, la masa ta."
-                : "Seasonal ingredients, thoughtful hands, and the simple pleasure of eating well. From our kitchen to your table."}
+                ? "Ingrediente de sezon, mâini pricepute, elixiruri presate la rece și sosuri făcute în casă. Din bucătăria noastră, la masa ta."
+                : "Seasonal ingredients, thoughtful hands, cold-pressed elixirs and house sauces. From our kitchen to your table."}
             </p>
-            <MagneticLink href="#menu" className="pill-button butter-button">
-              {ro ? "Descoperă meniul" : "Discover the menu"}
-              <ArrowUpRight size={20} />
-            </MagneticLink>
+            <div className="hero-cta-row">
+              <MagneticLink href="#menu" className="pill-button butter-button">
+                {ro ? "Descoperă meniul" : "Discover the menu"}
+                <ArrowUpRight size={20} />
+              </MagneticLink>
+              <a href="#tasting" className="hero-secondary-link">
+                {ro ? "Compune o degustare" : "Curate a tasting"}
+                <ArrowUpRight size={16} />
+              </a>
+            </div>
           </div>
         </div>
         <a
@@ -192,6 +208,7 @@ export function HeroVerticalPass({
           aria-label={ro ? "Navigație" : "Navigation"}
         >
           <button
+            type="button"
             className="mobile-nav-close circle-button"
             onClick={() => setMenuOpen(false)}
             aria-label={ro ? "Închide navigația" : "Close navigation"}

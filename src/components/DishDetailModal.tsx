@@ -1,20 +1,35 @@
 import { useDialogFocus } from "../hooks/useDialogFocus";
 import { useEffect, useState } from "react";
-import { Leaf, Minus, Plus, X } from "@phosphor-icons/react";
-import { UI_COPY, formatPrice, type Dish, type Lang } from "../data/content";
+import { Check, Leaf, Minus, Plus, Sparkle, X } from "@phosphor-icons/react";
+import {
+  COURSE_LABELS,
+  UI_COPY,
+  formatPrice,
+  getItemById,
+  type Dish,
+  type Lang,
+} from "../data/content";
 
 interface DishDetailModalProps {
   dish: Dish | null;
   lang: Lang;
+  bagQuantities: Record<string, number>;
   onClose: () => void;
-  onAddMultiple: (dish: Dish, quantity: number) => void;
+  onAddMultiple: (
+    dish: Dish,
+    quantity: number,
+    sourceEl?: HTMLElement | null,
+  ) => void;
+  onInspectDish: (dish: Dish) => void;
 }
 
 export function DishDetailModal({
   dish,
   lang,
+  bagQuantities,
   onClose,
   onAddMultiple,
+  onInspectDish,
 }: DishDetailModalProps) {
   const [quantity, setQuantity] = useState(1);
 
@@ -26,10 +41,15 @@ export function DishDetailModal({
 
   if (!dish) return null;
 
+  const ro = lang === "ro";
+  const pairings = (dish.recommendedPairingIds ?? [])
+    .map((id) => getItemById(id))
+    .filter((item): item is Dish => Boolean(item));
+
   return (
     <div
       ref={dialogRef}
-      className="dish-modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#130408]/78"
+      className="dish-modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#171c15]/80"
       role="dialog"
       aria-modal="true"
       aria-labelledby="dish-modal-title"
@@ -37,30 +57,36 @@ export function DishDetailModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-[var(--radius-sharp)] border border-[var(--hairline-chalk-strong)] bg-[var(--surface-chalk)] text-[var(--ink-on-chalk)] shadow-[0_24px_64px_rgba(12,2,6,0.55)]">
+      <div className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-[var(--radius-sharp)] border border-[var(--hairline-chalk-strong)] bg-[var(--surface-chalk)] text-[var(--ink-on-chalk)] shadow-[0_28px_72px_rgba(14,19,12,0.58)]">
         {/* Top Photo Band */}
-        <div className="relative aspect-[16/9] sm:aspect-[21/10] w-full bg-[#1a050b] overflow-hidden">
+        <div className="relative aspect-[16/9] sm:aspect-[21/10] w-full bg-[#171c15] overflow-hidden">
           <img
             src={dish.image}
             alt={dish.name[lang]}
             className="w-full h-full object-cover object-center"
           />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#171c15]/75 via-transparent to-[#171c15]/25 pointer-events-none" />
           <button
             type="button"
             onClick={onClose}
             aria-label={UI_COPY.modal.close[lang]}
-            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#1a050b]/85 border border-[var(--hairline-lacquer-strong)] text-[var(--ink-on-lacquer)] inline-flex items-center justify-center hover:border-[var(--accent-saffron)] hover:text-[var(--accent-saffron)] transition-colors cursor-pointer"
+            className="modal-close-btn absolute top-4 right-4 w-10 h-10 rounded-full bg-[#171c15]/85 border border-[var(--hairline-lacquer-strong)] inline-flex items-center justify-center hover:border-[var(--accent-saffron)] transition-colors cursor-pointer"
           >
             <X size={18} weight="bold" aria-hidden="true" />
           </button>
 
-          <div className="absolute bottom-4 left-5 flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-[var(--accent-jade)] text-[var(--ink-on-lacquer)] font-mono-tabular text-[11px] font-semibold tracking-[0.07em]">
-              <Leaf size={13} weight="fill" aria-hidden="true" />
-              {UI_COPY.hero.organicBadge[lang]}
-            </span>
-            <span className="px-2.5 py-1 rounded-[2px] bg-[#19050b]/86 text-[var(--accent-saffron)] font-mono-tabular text-[11px] font-medium">
-              {dish.code} · {dish.glycemicLoad[lang]}
+          <div className="absolute bottom-4 left-5 right-5 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-[var(--accent-jade)] text-[var(--ink-on-lacquer)] font-mono-tabular text-[11px] font-semibold tracking-[0.07em]">
+                <Leaf size={13} weight="fill" aria-hidden="true" />
+                {UI_COPY.hero.organicBadge[lang]}
+              </span>
+              <span className="px-2.5 py-1 rounded-[2px] bg-[#171c15]/88 text-[var(--accent-saffron)] font-mono-tabular text-[11px] font-medium">
+                {dish.code} · {dish.servingSize} · {dish.glycemicLoad[lang]}
+              </span>
+            </div>
+            <span className="px-2.5 py-1 rounded-[2px] bg-[#171c15]/75 text-[#f1eee5] font-mono-tabular text-[10px] tracking-[0.1em] uppercase">
+              {COURSE_LABELS[dish.course].label[lang]}
             </span>
           </div>
         </div>
@@ -71,7 +97,7 @@ export function DishDetailModal({
             <div>
               <h2
                 id="dish-modal-title"
-                className="font-display text-2xl sm:text-3xl font-semibold leading-tight text-[var(--ink-on-chalk)]"
+                className="dish-modal-title font-display font-semibold leading-tight text-[var(--ink-on-chalk)]"
               >
                 {dish.name[lang]}
               </h2>
@@ -82,6 +108,16 @@ export function DishDetailModal({
             <div className="font-display text-2xl sm:text-3xl font-semibold text-[var(--ink-on-chalk)] shrink-0 tabular-nums">
               {formatPrice(dish.priceEur, dish.priceRon, lang)}
             </div>
+          </div>
+
+          {/* Tasting Profile Ribbon */}
+          <div className="mt-4 px-4 py-2.5 bg-[var(--surface-chalk-warm)] border-l-2 border-[#84704a] flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+            <span className="font-mono-tabular uppercase tracking-[0.08em] text-[var(--ink-on-chalk-subtle)] text-[10px]">
+              {UI_COPY.modal.tastingNotesTitle[lang]}:
+            </span>
+            <span className="font-display italic text-[15px] text-[var(--ink-on-chalk)]">
+              {dish.tastingNotes[lang]}
+            </span>
           </div>
 
           {/* Hairline-Ruled 4-Column Macro Ledger */}
@@ -176,8 +212,74 @@ export function DishDetailModal({
             </div>
           </div>
 
+          {/* Chef Pairing Recommendations */}
+          {pairings.length > 0 && (
+            <div className="mt-6 pt-5 border-t border-[var(--hairline-chalk)]">
+              <div className="flex items-center gap-2 font-mono-tabular text-[11px] uppercase tracking-[0.08em] text-[var(--ink-on-chalk-subtle)]">
+                <Sparkle size={13} weight="fill" className="text-[#84704a]" aria-hidden="true" />
+                <span>{UI_COPY.modal.pairingsTitle[lang]}</span>
+              </div>
+              <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {pairings.map((paired) => {
+                  const inBagQty = bagQuantities[paired.id] ?? 0;
+                  return (
+                    <div
+                      key={paired.id}
+                      className="flex items-center gap-3 p-2.5 bg-[var(--surface-chalk-card)] border border-[var(--hairline-chalk)] hover:border-[var(--hairline-chalk-strong)] transition-colors"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => onInspectDish(paired)}
+                        className="w-12 h-12 shrink-0 overflow-hidden bg-[#20251d] cursor-pointer"
+                        aria-label={`${UI_COPY.menu.inspect[lang]}: ${paired.name[lang]}`}
+                      >
+                        <img
+                          src={paired.image}
+                          alt={paired.name[lang]}
+                          className="w-full h-full object-cover"
+                        />
+                      </button>
+                      <div className="flex-1 min-w-0">
+                        <button
+                          type="button"
+                          onClick={() => onInspectDish(paired)}
+                          className="block text-left font-display text-sm font-semibold leading-snug text-[var(--ink-on-chalk)] truncate w-full hover:underline"
+                        >
+                          {paired.name[lang]}
+                        </button>
+                        <span className="font-mono-tabular text-[11px] text-[var(--ink-on-chalk-subtle)]">
+                          {paired.servingSize} ·{" "}
+                          {formatPrice(paired.priceEur, paired.priceRon, lang)}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={(e) => onAddMultiple(paired, 1, e.currentTarget)}
+                        className={`modal-pair-add-btn px-3 py-1.5 text-xs font-medium inline-flex items-center gap-1 rounded-full border transition-colors cursor-pointer shrink-0 ${
+                          inBagQty > 0 ? "is-in-bag" : ""
+                        }`}
+                      >
+                        {inBagQty > 0 ? (
+                          <>
+                            <Check size={12} weight="bold" aria-hidden="true" />
+                            <span>{inBagQty}</span>
+                          </>
+                        ) : (
+                          <>
+                            <Plus size={12} weight="bold" aria-hidden="true" />
+                            <span>{ro ? "Adaugă" : "Add"}</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           {/* Modal Sticky Action Footer */}
-          <div className="mt-8 pt-5 border-t border-[var(--hairline-chalk-strong)] flex flex-wrap items-center justify-between gap-4">
+          <div className="mt-7 pt-5 border-t border-[var(--hairline-chalk-strong)] flex flex-wrap items-center justify-between gap-4">
             <div className="inline-flex items-center border border-[var(--hairline-chalk-strong)] rounded-[var(--radius-control)] bg-white">
               <button
                 type="button"
@@ -202,11 +304,11 @@ export function DishDetailModal({
 
             <button
               type="button"
-              onClick={() => {
-                onAddMultiple(dish, quantity);
+              onClick={(e) => {
+                onAddMultiple(dish, quantity, e.currentTarget);
                 onClose();
               }}
-              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-3 rounded-[var(--radius-control)] bg-[var(--surface-lacquer)] hover:bg-[#3a0f1e] text-[var(--ink-on-lacquer)] px-7 py-3.5 text-sm font-semibold transition-colors cursor-pointer tabular-nums"
+              className="dark-pill-cta flex-1 sm:flex-none inline-flex items-center justify-center gap-3 rounded-full px-7 py-3.5 text-sm font-semibold transition-colors cursor-pointer tabular-nums"
             >
               <span>{UI_COPY.modal.addToBag[lang]}</span>
               <span className="text-[var(--accent-saffron)]">

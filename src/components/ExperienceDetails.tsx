@@ -114,6 +114,18 @@ export function EditorialImage({
   eager?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    setFailed(false);
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setLoaded(true);
+    } else {
+      setLoaded(false);
+    }
+  }, [src]);
+
   return failed ? (
     <div className={`image-fallback ${className}`} role="img" aria-label={alt}>
       <Botanical />
@@ -121,11 +133,13 @@ export function EditorialImage({
     </div>
   ) : (
     <img
+      ref={imgRef}
       src={src}
       alt={alt}
-      className={className}
+      className={`editorial-img ${loaded ? "is-loaded" : ""} ${className}`}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
+      onLoad={() => setLoaded(true)}
       onError={() => setFailed(true)}
       data-parallax={parallax || undefined}
     />

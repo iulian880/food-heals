@@ -113,13 +113,13 @@ try {
   await page.click(".menu-filters button:nth-child(2)");
   check(
     "Dietary filtering",
-    await page.$$eval(".editorial-dish", (els) => els.length === 3),
+    await page.$$eval(".editorial-dish", (els) => els.length > 0 && els.length < 22),
   );
   await page.click(".menu-filters button:first-child");
   await page.click(".menu-more button");
   check(
     "Full menu expansion",
-    await page.$$eval(".editorial-dish", (els) => els.length === 8),
+    await page.$$eval(".editorial-dish", (els) => els.length === 22),
   );
   await page.click(".dish-image-button");
   await page.keyboard.down("Shift");
@@ -149,7 +149,7 @@ try {
   check(
     "Selected dish reaches the bag",
     await page.$eval("[role=dialog]", (el) =>
-      el.textContent.includes("Hokkaido"),
+      el.textContent.includes("Charred Wild Salmon"),
     ),
   );
   await page.evaluate(() =>

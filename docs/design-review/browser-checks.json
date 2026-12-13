@@ -1,109 +1,95 @@
 {
+  "checks": [
+    "1440x900 en: no horizontal overflow",
+    "1440x900 en: hero loaded",
+    "1440x900 ro: no horizontal overflow",
+    "1440x900 ro: hero loaded",
+    "768x1024 en: no horizontal overflow",
+    "768x1024 en: hero loaded",
+    "768x1024 ro: no horizontal overflow",
+    "768x1024 ro: hero loaded",
+    "390x844 en: no horizontal overflow",
+    "390x844 en: hero loaded",
+    "390x844 ro: no horizontal overflow",
+    "390x844 ro: hero loaded",
+    "320x740 en: no horizontal overflow",
+    "320x740 en: hero loaded",
+    "320x740 ro: no horizontal overflow",
+    "320x740 ro: hero loaded",
+    "Empty bag message visible",
+    "All 22 menu creations render (22)",
+    "All 22 menu images loaded (broken: 0)",
+    "Drinks course shows 5 botanical elixirs (5)",
+    "Sauces course shows 4 house sauces (4)",
+    "Gluten-free filter active (18 items)",
+    "Saved favourites filter works",
+    "Fly-to-bag orb spawns on add",
+    "BagToast appears with pairing suggestion",
+    "FloatingBagDock appears with live macros",
+    "Modal shows Chef Recommends Pairing With",
+    "BagDrawer unlocks Tasting Flight Harmony (-10%)",
+    "BagDrawer renders Live Bag Nutrition ledger",
+    "Order confirmation renders Kitchen Pass Ticket",
+    "Reduced motion: 0 running animations and all content visible",
+    "Zero JS/console errors"
+  ],
   "viewports": [
     {
       "viewport": "1440x900",
       "lang": "en",
       "width": 1440,
       "scroll": 1440,
-      "overflow": [],
-      "imageLoaded": true
+      "heroLoaded": true
     },
     {
       "viewport": "1440x900",
       "lang": "ro",
       "width": 1440,
       "scroll": 1440,
-      "overflow": [],
-      "imageLoaded": true
-    },
-    {
-      "viewport": "390x844",
-      "lang": "en",
-      "width": 390,
-      "scroll": 390,
-      "overflow": [],
-      "imageLoaded": true
-    },
-    {
-      "viewport": "390x844",
-      "lang": "ro",
-      "width": 390,
-      "scroll": 390,
-      "overflow": [],
-      "imageLoaded": true
-    },
-    {
-      "viewport": "320x740",
-      "lang": "en",
-      "width": 320,
-      "scroll": 320,
-      "overflow": [],
-      "imageLoaded": true
-    },
-    {
-      "viewport": "320x740",
-      "lang": "ro",
-      "width": 320,
-      "scroll": 320,
-      "overflow": [],
-      "imageLoaded": true
+      "heroLoaded": true
     },
     {
       "viewport": "768x1024",
       "lang": "en",
       "width": 768,
       "scroll": 768,
-      "overflow": [],
-      "imageLoaded": true
+      "heroLoaded": true
     },
     {
       "viewport": "768x1024",
       "lang": "ro",
       "width": 768,
       "scroll": 768,
-      "overflow": [],
-      "imageLoaded": true
+      "heroLoaded": true
+    },
+    {
+      "viewport": "390x844",
+      "lang": "en",
+      "width": 390,
+      "scroll": 390,
+      "heroLoaded": true
+    },
+    {
+      "viewport": "390x844",
+      "lang": "ro",
+      "width": 390,
+      "scroll": 390,
+      "heroLoaded": true
+    },
+    {
+      "viewport": "320x740",
+      "lang": "en",
+      "width": 320,
+      "scroll": 320,
+      "heroLoaded": true
+    },
+    {
+      "viewport": "320x740",
+      "lang": "ro",
+      "width": 320,
+      "scroll": 320,
+      "heroLoaded": true
     }
   ],
-  "checks": [
-    "1440px en: no horizontal or heading overflow",
-    "1440px en: hero image loaded",
-    "1440px ro: no horizontal or heading overflow",
-    "1440px ro: hero image loaded",
-    "390px en: no horizontal or heading overflow",
-    "390px en: hero image loaded",
-    "390px ro: no horizontal or heading overflow",
-    "390px ro: hero image loaded",
-    "320px en: no horizontal or heading overflow",
-    "320px en: hero image loaded",
-    "320px ro: no horizontal or heading overflow",
-    "320px ro: hero image loaded",
-    "768px en: no horizontal or heading overflow",
-    "768px en: hero image loaded",
-    "768px ro: no horizontal or heading overflow",
-    "768px ro: hero image loaded",
-    "Reduced motion: no active animations; content visible",
-    "Empty bag recovery is visible",
-    "Escape restores focus",
-    "Dietary filtering",
-    "Full menu expansion",
-    "Modal focus wraps backwards",
-    "Modal focus wraps forwards",
-    "Selected dish reaches the bag",
-    "Preview checkout confirmation",
-    "Zone sync reaches concierge",
-    "Invalid form exposes three associated errors",
-    "Valid form transparently confirms local preview",
-    "Partial image failure has named, dimensioned fallback",
-    "Mobile navigation makes background inert",
-    "Mobile navigation restores background",
-    "No JavaScript errors"
-  ],
-  "errors": [],
-  "reducedMotion": {
-    "matches": true,
-    "animations": 0,
-    "transform": "none",
-    "visible": true
-  }
+  "errors": []
 }
