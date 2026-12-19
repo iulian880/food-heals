@@ -38,6 +38,8 @@ The build writes static files to `dist/`. The [Pages workflow](.github/workflows
 
 ## Browser checks
 
+After `npm run build`, run `CHROME_PATH=/path/to/chrome npm test`. This opens the production build at two viewport widths, adds one dish and switches languages twice. It checks the item name and quantity after every switch. GitHub Pages runs the check before deployment.
+
 The [verification script](scripts/verify-showcase.mjs) uses a separate Puppeteer installation and Chrome. Start the development server first. In a second terminal, set the paths for your machine and use the URL printed by Vite.
 
 ```sh

@@ -35,6 +35,9 @@ jobs:
       - name: Build production bundle
         run: npm run build
 
+      - name: Verify the bag after switching languages
+        run: CHROME_PATH="$(command -v google-chrome)" npm test
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
